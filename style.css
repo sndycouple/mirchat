@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #008080;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* TOMBOL & BAR WINDOWS 98 */
+.btn-win98 {
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  font-family: Tahoma, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 14px;
+  cursor: pointer;
+}
+
+.btn-win98:active {
+  border-style: inset;
+}
+
+.title-bar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  padding: 4px 8px;
+  font-family: Tahoma, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-bar-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.title-bar-controls button {
+  background: #c0c0c0;
+  border: 1px outset #ffffff;
+  cursor: pointer;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+/* MODAL CONNECT AWAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #008080;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.connect-dialog {
+  width: 100%;
+  max-width: 360px;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.4);
+}
+
+.dialog-body {
+  padding: 14px;
+  font-family: Tahoma, sans-serif;
+  font-size: 12px;
+}
+
+.logo-banner {
+  background-color: #000000;
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+  padding: 8px;
+  margin-bottom: 12px;
+  border: 2px inset #808080;
+  text-align: center;
+}
+
+.logo-banner span {
+  color: #cccccc;
+  font-size: 11px;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.form-group label {
+  width: 95px;
+  font-weight: bold;
+}
+
+.form-group input {
+  flex: 1;
+  padding: 4px 6px;
+  border: 2px inset #808080;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+.status-msg {
+  color: #cc0000;
+  min-height: 16px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.dialog-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* JENDELA UTAMA */
+.window {
+  width: 100%;
+  max-width: 980px;
+  height: 94vh;
+  background-color: #c0c0c0;
+  border: 2px outset #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.channel-bar {
+  display: flex;
+  gap: 2px;
+  padding: 4px 4px 0 4px;
+  background-color: #c0c0c0;
+  border-bottom: 1px solid #808080;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 4px 10px;
+  background-color: #b0b0b0;
+  border: 2px outset #ffffff;
+  border-bottom: none;
+  cursor: pointer;
+  font-family: Tahoma, sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background-color: #ffffff;
+  font-weight: bold;
+  margin-bottom: -1px;
+}
+
+.tab-btn.unread {
+  color: #cc0000;
+  font-weight: bold;
+}
+
+.main-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  padding: 4px;
+  gap: 4px;
+}
+
+.chat-box {
+  flex: 1;
+  background-color: #ffffff;
+  border: 2px inset #808080;
+  padding: 8px;
+  overflow-y: auto;
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+
+.nick-list {
+  width: 175px;
+  background-color: #ffffff;
+  border: 2px inset #808080;
+  display: flex;
+  flex-direction: column;
+}
+
+.nick-header {
+  background-color: #e0e0e0;
+  padding: 4px 8px;
+  font-family: Tahoma, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  border-bottom: 1px solid #808080;
+}
+
+#users-ul {
+  list-style: none;
+  padding: 6px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#users-ul li {
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+#users-ul li:hover {
+  background-color: #000080;
+  color: #ffffff;
+}
+
+.input-bar {
+  display: flex;
+  padding: 4px;
+  gap: 4px;
+  background-color: #c0c0c0;
+}
+
+.nick-prompt {
+  background-color: #e0e0e0;
+  border: 2px inset #808080;
+  padding: 4px 8px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+#chat-input {
+  flex: 1;
+  padding: 5px 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  border: 2px inset #808080;
+  outline: none;
+}
+
+/* WARNA TEKS mIRC */
+.msg-time { color: #666666; }
+.msg-sys { color: #008000; }
+.msg-join { color: #000080; }
+.msg-action { color: #800080; font-style: italic; }
+.msg-error { color: #cc0000; }
+.msg-nick { font-weight: bold; }
+
+/* RESPONSIF HP */
+@media (max-width: 600px) {
+  .nick-list {
+    position: absolute;
+    right: 12px;
+    top: 62px;
+    bottom: 48px;
+    z-index: 5;
+    display: none;
+  }
+  .nick-list.show-mobile {
+    display: flex;
+  }
+}

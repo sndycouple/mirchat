@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mIRChat - Retro Web IRC</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- MODAL CONNECT KLASIK ALA mIRC -->
+  <div class="modal-overlay" id="connect-modal">
+    <div class="connect-dialog">
+      <div class="title-bar">
+        <div class="title-bar-text">mIRChat Options - Connect</div>
+      </div>
+      <form id="connect-form" class="dialog-body">
+        <div class="logo-banner">
+          <strong>mIRChat</strong> <span>v1.0 • Web IRC Network</span>
+        </div>
+        <div class="form-group">
+          <label for="input-nick">Nickname:</label>
+          <input type="text" id="input-nick" maxlength="16" placeholder="Contoh: AnakWarnet99" required>
+        </div>
+        <div class="form-group">
+          <label for="input-alt">Alternative:</label>
+          <input type="text" id="input-alt" maxlength="16" placeholder="Cadangan jika nick terpakai">
+        </div>
+        <div class="form-group">
+          <label for="input-channel">Channel Awal:</label>
+          <input type="text" id="input-channel" value="#indonesia" required>
+        </div>
+        <div id="connect-status" class="status-msg"></div>
+        <div class="dialog-actions">
+          <button type="submit" id="btn-connect" class="btn-win98">Connect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JENDELA UTAMA mIRChat -->
+  <div class="window hidden" id="main-window">
+    <div class="title-bar">
+      <div class="title-bar-text" id="window-title">mIRChat - [#indonesia]</div>
+      <div class="title-bar-controls">
+        <button id="btn-users-toggle" title="Daftar User">👥</button>
+        <button id="btn-sound" title="Suara Notifikasi">🔊</button>
+        <button id="btn-disconnect" title="Disconnect">⚡</button>
+      </div>
+    </div>
+
+    <!-- Baris Tab Channel & Japri -->
+    <div class="channel-bar" id="channel-tabs"></div>
+
+    <!-- Area Chat + Nicklist -->
+    <div class="main-area">
+      <div class="chat-box" id="chat-messages"></div>
+      <div class="nick-list" id="nick-panel">
+        <div class="nick-header">Users (<span id="user-count">0</span>)</div>
+        <ul id="users-ul"></ul>
+      </div>
+    </div>
+
+    <!-- Input Pesan & Perintah -->
+    <form class="input-bar" id="chat-form">
+      <span class="nick-prompt" id="current-nick">Guest</span>
+      <input type="text" id="chat-input" placeholder="Ketik pesan atau /help..." autocomplete="off" required>
+      <button type="submit" class="btn-win98">Send</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
